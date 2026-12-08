@@ -1,35 +1,38 @@
 # Moto CQA Battery Quick Tile
 
-A minimal Android Studio starter project for a Quick Settings tile that attempts to launch Motorola CQATest.
+This is a complete source repository intended to be uploaded to GitHub. It includes a GitHub Actions workflow that builds a debug APK and publishes it as an Actions artifact.
 
-## Current build scope
+## Upload everything
 
-- Adds a Quick Settings tile named **CQA Battery**.
-- Tapping it attempts to launch the app with package name `com.motorola.motocit`.
-- Does not run a persistent background service.
-- Does not require root.
+1. Download and extract this ZIP on your computer.
+2. Open your GitHub repository.
+3. Choose **Add file → Upload files**.
+4. Upload **all files and folders inside this extracted folder**, including the hidden `.github` folder.
+5. Commit the upload to `main` or `master`.
 
-## Important device limitation
+Do not upload only the ZIP file. Upload its extracted contents.
 
-Motorola firmware differs by model, region and Android release. This starter project can only launch CQATest if that package is installed and exposes a launchable activity.
+## Build the APK
 
-It does **not yet deep-link to the Battery test page**. That requires the exact exported activity/component or supported intent for the specific phone firmware. Android also does not let this tile force-close another app when the user presses Back; Back behaviour is controlled by CQATest itself.
+The workflow runs automatically after a push to `main` or `master`. You can also open **Actions → Build Moto CQA Battery APK → Run workflow**.
 
-## Build APK
+When the run completes:
+1. Open the completed workflow run.
+2. Scroll to **Artifacts**.
+3. Download `Moto-CQA-Battery-debug-apk`.
+4. Extract the artifact ZIP to get `app-debug.apk`.
+5. Transfer and install the APK on your Motorola phone. You may need to allow installation from that source.
 
-1. Open this folder in Android Studio (recent version).
-2. Allow Gradle sync and install Android SDK Platform 35 if prompted.
-3. Select **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
-4. APK output: `app/build/outputs/apk/debug/app-debug.apk`.
+## Add the Quick Settings tile
 
-Requires JDK 17 for Android Gradle Plugin 8.7.3.
-
-## Add the tile
-
-1. Install the APK.
+1. Install and open the app once.
 2. Pull down Quick Settings twice.
-3. Tap Edit (pencil).
-4. Find **CQA Battery** and drag it into active tiles.
+3. Tap Edit (usually a pencil icon).
+4. Find **CQA Battery** and add it to active tiles.
 5. Tap the tile.
 
-If the tile does not appear, restart the phone and check that the app installed successfully.
+## Device-specific limitation
+
+This first version tries to launch the package `com.motorola.motocit`. Motorola package names, enabled components and CQA menu structure vary by model and firmware. This build does not yet guarantee opening the Battery sub-menu directly. It also cannot force another app to close when Back is pressed; that behaviour is controlled by the CQA app and Android.
+
+Send the exact Motorola model and Android version to investigate the direct Battery-page launch path.
