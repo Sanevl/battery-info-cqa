@@ -1,38 +1,15 @@
 # Moto CQA Battery Quick Tile
 
-This is a complete source repository intended to be uploaded to GitHub. It includes a GitHub Actions workflow that builds a debug APK and publishes it as an Actions artifact.
+## GitHub upload
+Extract this ZIP and upload all extracted files and folders to the root of your GitHub repository. Include the hidden `.github` folder and its `workflows/build-apk.yml` file.
 
-## Upload everything
+## Build
+The workflow runs automatically after a push to `main` or `master`, or manually from Actions → Build Moto CQA APK → Run workflow.
 
-1. Download and extract this ZIP on your computer.
-2. Open your GitHub repository.
-3. Choose **Add file → Upload files**.
-4. Upload **all files and folders inside this extracted folder**, including the hidden `.github` folder.
-5. Commit the upload to `main` or `master`.
+When successful, open the completed run and download the `Moto-CQA-Battery-debug-apk` artifact. Extract it to get `app-debug.apk`.
 
-Do not upload only the ZIP file. Upload its extracted contents.
+## Install and add tile
+Install the APK, open it once, pull down Quick Settings twice, tap Edit, add **CQA Battery**, then tap the tile.
 
-## Build the APK
-
-The workflow runs automatically after a push to `main` or `master`. You can also open **Actions → Build Moto CQA Battery APK → Run workflow**.
-
-When the run completes:
-1. Open the completed workflow run.
-2. Scroll to **Artifacts**.
-3. Download `Moto-CQA-Battery-debug-apk`.
-4. Extract the artifact ZIP to get `app-debug.apk`.
-5. Transfer and install the APK on your Motorola phone. You may need to allow installation from that source.
-
-## Add the Quick Settings tile
-
-1. Install and open the app once.
-2. Pull down Quick Settings twice.
-3. Tap Edit (usually a pencil icon).
-4. Find **CQA Battery** and add it to active tiles.
-5. Tap the tile.
-
-## Device-specific limitation
-
-This first version tries to launch the package `com.motorola.motocit`. Motorola package names, enabled components and CQA menu structure vary by model and firmware. This build does not yet guarantee opening the Battery sub-menu directly. It also cannot force another app to close when Back is pressed; that behaviour is controlled by the CQA app and Android.
-
-Send the exact Motorola model and Android version to investigate the direct Battery-page launch path.
+## Limitations
+This version attempts to launch the package `com.motorola.motocit`. It does not guarantee direct navigation to the Battery sub-menu; that requires the exact exported component or supported intent on the specific Motorola firmware. Back/exit behaviour inside CQATest is controlled by CQATest and Android.
