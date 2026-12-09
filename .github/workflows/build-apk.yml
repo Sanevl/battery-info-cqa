@@ -34,7 +34,8 @@ jobs:
             echo "Android sdkmanager was not found on this GitHub runner."
             exit 1
           fi
-          yes | "$SDKMANAGER" --licenses
+          set +o pipefail
+          yes | sdkmanager --licenses
           "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build debug APK
